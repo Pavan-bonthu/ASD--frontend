@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import api from "../api/axiosClient";
 import ResultCard from "../components/ResultCard";
 import FaceScanner from "../components/FaceScanner";
+import ImagePredict from "../components/ImagePredict";
 
 
 const questions = [
@@ -24,6 +25,7 @@ export default function Screening() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const resultRef = useRef(null);
+  const [imageResult, setImageResult] = useState(null); // New state for image-based screening result
 
   const answered = scores.filter((s) => s !== null).length;
   const progress = Math.round((answered / 10) * 100);
@@ -365,6 +367,12 @@ export default function Screening() {
 
         {/* Error */}
         {error && <div className="error-box">⚠ {error}</div>}
+        {/* Image-based screening */}
+        <ImagePredict onResult={(imageResult) => {
+          console.log("Image result:", imageResult);
+         // stored for optional fusion
+          setImageResult(imageResult);
+         }} />
 
         {/* Submit */}
         <button className="submit-btn" onClick={handleSubmit} disabled={loading}>

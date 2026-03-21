@@ -295,12 +295,12 @@ export default function Screening() {
               <span className="q-text">{q.text}</span>
               <div className="q-btns">
                 <button
-                  className={`q-btn ${scores[i] === 1 ? "yes-active" : ""}`}
-                  onClick={() => { const s = [...scores]; s[i] = 1; setScores(s); }}
+                  className={`q-btn ${scores[i] === 0 ? "yes-active" : ""}`}
+                  onClick={() => { const s = [...scores]; s[i] = 0; setScores(s); }}
                 >YES</button>
                 <button
-                  className={`q-btn ${scores[i] === 0 ? "no-active" : ""}`}
-                  onClick={() => { const s = [...scores]; s[i] = 0; setScores(s); }}
+                  className={`q-btn ${scores[i] === 1 ? "no-active" : ""}`}
+                  onClick={() => { const s = [...scores]; s[i] = 1; setScores(s); }}
                 >NO</button>
               </div>
             </div>

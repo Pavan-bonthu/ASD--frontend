@@ -17,9 +17,22 @@ const questions = [
   { id: "A9", text: "Does your child stare at nothing with no obvious purpose?" },
   { id: "A10", text: "Does your child concentrate on one thing excessively?" },
 ];
+const doctorQuestions = [
+  { id: "D1", text: "Does the child maintain eye contact during interaction?" },
+  { id: "D2", text: "Does the child express facial emotions appropriately?" },
+  { id: "D3", text: "Does the child initiate conversation?" },
+  { id: "D4", text: "Does the child respond when name is called?" },
+  { id: "D5", text: "Does the child show interest in playing with other children?" },
+  { id: "D6", text: "Does the child repeat same words or phrases (echolalia)?" },
+  { id: "D7", text: "Is there delay in speech development?" },
+  { id: "D8", text: "Can the child understand simple instructions?" },
+  { id: "D9", text: "Does the child get upset with small environmental changes?" },
+  { id: "D10", text: "Does the child over-react to sudden sounds or touch?" },
+];
 
 export default function Screening() {
   const [scores, setScores] = useState(Array(10).fill(null));
+  const [doctorScores, setDoctorScores] = useState(Array(10).fill(null));
   const [demo, setDemo] = useState({ age: 8, gender: 1, jundice: 0, austim: 0, ethnicity: 0 });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -28,19 +41,23 @@ export default function Screening() {
   const [imageResult, setImageResult] = useState(null); // New state for image-based screening result
 
   const answered = scores.filter((s) => s !== null).length;
+  const doctorAnswered = doctorScores.filter((s) => s !== null).length;
   const progress = Math.round((answered / 10) * 100);
 
   const handleSubmit = async () => {
-    if (answered < 10) { setError("Please answer all 10 questions before submitting."); return; }
+    if (answered < 10 || doctorAnswered<10 ) { setError("Please answer all 10 questions before submitting."); return; }
     setError(null);
     setLoading(true);
     try {
       const payload = {
-        ...Object.fromEntries(scores.map((s, i) => [`A${i + 1}_Score`, s])),
+        ...Object.fromEntries(scores.map((s, i) => [`A${i + 1}`, s])),
+        ...Object.fromEntries(doctorScores.map((s, i) => [`D${i + 1}`, s])),
         ...demo,
         result: scores.reduce((a, b) => a + b, 0),
+        
       };
       const res = await api.post("/predict", payload);
+      
       setResult(res.data);
     } catch (e) {
       setError("Failed to connect to the screening API. Make sure the backend is running.");
@@ -295,17 +312,68 @@ export default function Screening() {
               <span className="q-text">{q.text}</span>
               <div className="q-btns">
                 <button
-                  className={`q-btn ${scores[i] === 0 ? "yes-active" : ""}`}
-                  onClick={() => { const s = [...scores]; s[i] = 0; setScores(s); }}
+                  className={`q-btn ${scores[i] === 1 ? "yes-active" : ""}`}
+                  onClick={() => { const s = [...scores]; s[i] = 1; setScores(s); }}
                 >YES</button>
                 <button
-                  className={`q-btn ${scores[i] === 1 ? "no-active" : ""}`}
-                  onClick={() => { const s = [...scores]; s[i] = 1; setScores(s); }}
+                  className={`q-btn ${scores[i] === 0 ? "no-active" : ""}`}
+                  onClick={() => { const s = [...scores]; s[i] = 0; setScores(s); }}
                 >NO</button>
               </div>
             </div>
           ))}
         </div>
+        {/* Doctor Assessment Panel */}
+<div className="panel">
+  <div className="panel-title">✚ Clinical Assessment (Doctor)</div>
+
+  {doctorQuestions.map((q, i) => (
+    <div key={i} className="q-row">
+      <span className="q-index">D{i + 1}</span>
+      <span className="q-text">{q.text}</span>
+
+      <div className="q-btns">
+        <button
+          className={`q-btn ${doctorScores[i] === 1 ? "yes-active" : ""}`}
+          onClick={() => {
+            const s = [...doctorScores];
+            s[i] = 1;
+            setDoctorScores(s);
+          }}
+        >
+          YES
+        </button>
+
+        <button
+          className={`q-btn ${doctorScores[i] === 0 ? "no-active" : ""}`}
+          onClick={() => {
+            const s = [...doctorScores];
+            s[i] = 0;
+            setDoctorScores(s);
+          }}
+        >
+          NO
+        </button>
+      </div>
+    </div>
+  ))}
+
+  {/* Doctor Score */}
+  <div style={{
+    marginTop: 24,
+    padding: "12px 16px",
+    background: "rgba(0,200,255,0.04)",
+    border: "1px solid rgba(0,200,255,0.12)",
+    borderRadius: 8,
+    display: "flex",
+    justifyContent: "space-between"
+  }}>
+    <span style={{ fontSize: 11 }}>DOCTOR SCORE</span>
+    <span className="orbitron" style={{ fontSize: 22, color: "#00c8ff" }}>
+      {doctorScores.filter(s => s !== null).reduce((a, b) => a + b, 0)} / 10
+    </span>
+  </div>
+</div>
 
         {/* Demographics Panel */}
         <div className="panel">

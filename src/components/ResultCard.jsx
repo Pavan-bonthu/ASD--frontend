@@ -1,5 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
-
+import RiskAdvice from "./RiskAdvice";
 export default function ResultCard({ result }) {
   const isASD      = result.prediction === "ASD";
   const riskColors = { High: "#ef4444", Medium: "#fb923c", Low: "#00ffc8" };
@@ -87,6 +87,14 @@ export default function ResultCard({ result }) {
           ))}
         </div>
       </div>
+     
+
+
+      <RiskAdvice 
+       riskLevelNum={result.risk_level_num} 
+       riskLevel={result.risk_level} 
+      />
+
 
       {/* ── Model feature importance ── */}
       {chartData.length > 0 && (

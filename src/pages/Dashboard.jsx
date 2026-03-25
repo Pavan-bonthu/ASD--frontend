@@ -42,13 +42,13 @@ export default function Dashboard() {
   ];
 
   const featureData = [
-    { name: "A7_Score",  importance: 18.2 },
-    { name: "A5_Score",  importance: 15.6 },
+    { name: "A7",  importance: 18.2 },
+    { name: "A5",  importance: 15.6 },
     { name: "result",    importance: 14.1 },
-    { name: "A9_Score",  importance: 11.3 },
-    { name: "A3_Score",  importance: 9.8  },
+    { name: "A9",  importance: 11.3 },
+    { name: "A3",  importance: 9.8  },
     { name: "age",       importance: 7.4  },
-    { name: "A1_Score",  importance: 6.9  },
+    { name: "A1",  importance: 6.9  },
     { name: "austim",    importance: 5.2  },
   ];
 

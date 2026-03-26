@@ -312,12 +312,12 @@ export default function Screening() {
               <span className="q-text">{q.text}</span>
               <div className="q-btns">
                 <button
-                  className={`q-btn ${scores[i] === 1 ? "yes-active" : ""}`}
-                  onClick={() => { const s = [...scores]; s[i] = 1; setScores(s); }}
+                  className={`q-btn ${scores[i] === 0 ? "yes-active" : ""}`}
+                  onClick={() => { const s = [...scores]; s[i] = 0; setScores(s); }}
                 >YES</button>
                 <button
-                  className={`q-btn ${scores[i] === 0 ? "no-active" : ""}`}
-                  onClick={() => { const s = [...scores]; s[i] = 0; setScores(s); }}
+                  className={`q-btn ${scores[i] === 1? "no-active" : ""}`}
+                  onClick={() => { const s = [...scores]; s[i] = 1; setScores(s); }}
                 >NO</button>
               </div>
             </div>
@@ -334,10 +334,10 @@ export default function Screening() {
 
       <div className="q-btns">
         <button
-          className={`q-btn ${doctorScores[i] === 1 ? "yes-active" : ""}`}
+          className={`q-btn ${doctorScores[i] === 0 ? "yes-active" : ""}`}
           onClick={() => {
             const s = [...doctorScores];
-            s[i] = 1;
+            s[i] = 0;
             setDoctorScores(s);
           }}
         >
@@ -345,10 +345,10 @@ export default function Screening() {
         </button>
 
         <button
-          className={`q-btn ${doctorScores[i] === 0 ? "no-active" : ""}`}
+          className={`q-btn ${doctorScores[i] === 1 ? "no-active" : ""}`}
           onClick={() => {
             const s = [...doctorScores];
-            s[i] = 0;
+            s[i] = 1;
             setDoctorScores(s);
           }}
         >
